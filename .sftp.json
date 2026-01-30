@@ -1,0 +1,11 @@
+{
+    "name": "school_server",
+    "host": "172.16.6.100",
+    "port": 50018,
+    "username": "student_user18",
+    "password": "<L6zgCbK7>",
+    "protocol": "sftp",
+    "uploadOnSave": true,
+    "remotePath": "/home/student_user18/"
+}
+

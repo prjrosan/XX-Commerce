@@ -1,0 +1,76 @@
+Files to Upload to School Server
+================================
+
+CORE FILES:
+-----------
+✅ manage.py
+✅ requirements.txt
+✅ README.md
+
+STORE APP:
+----------
+✅ store/__init__.py
+✅ store/admin.py
+✅ store/apps.py
+✅ store/auth_urls.py
+✅ store/cart_views.py
+✅ store/context_processors.py
+✅ store/forms.py
+✅ store/models.py
+✅ store/routing.py
+✅ store/tests.py
+✅ store/urls.py
+✅ store/views.py
+✅ store/wishlist_views.py
+✅ store/admin_views.py
+
+MIGRATIONS:
+-----------
+✅ store/migrations/__init__.py
+✅ store/migrations/0001_initial.py
+✅ store/migrations/0002_alter_product_options_emailverification.py
+
+MANAGEMENT COMMANDS:
+-------------------
+✅ store/management/__init__.py
+✅ store/management/commands/ (all .py files)
+
+XXCOMMERCE PROJECT:
+------------------
+✅ xxcommerce/__init__.py
+✅ xxcommerce/asgi.py
+✅ xxcommerce/settings.py
+✅ xxcommerce/urls.py
+✅ xxcommerce/wsgi.py
+
+TEMPLATES:
+----------
+✅ templates/ (all directories and files)
+   - templates/base.html
+   - templates/admin/
+   - templates/registration/
+   - templates/store/
+
+STATIC FILES:
+-------------
+✅ static/ (all directories and files)
+   - static/css/
+   - static/js/
+   - static/images/
+
+FILES TO CREATE ON SERVER:
+--------------------------
+⚠️  .env (create manually with your configuration)
+⚠️  media/ directory (will be created automatically)
+
+FILES TO EXCLUDE (DO NOT UPLOAD):
+----------------------------------
+❌ .env (contains sensitive credentials - create on server)
+❌ db.sqlite3 (local database)
+❌ __pycache__/ (Python cache)
+❌ *.pyc (compiled Python files)
+❌ staticfiles/ (will be regenerated)
+❌ .git/ (version control)
+❌ *.log (log files)
+❌ .DS_Store (macOS files)
+

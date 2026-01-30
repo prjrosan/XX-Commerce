@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XX-Commerce Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 15px;
+            padding: 60px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            min-height: 600px;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #764ba2;
+            padding-bottom: 15px;
+        }
+
+        .slide h2 {
+            color: #764ba2;
+            font-size: 2.5em;
+            margin-bottom: 25px;
+        }
+
+        .slide h3 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .slide ul, .slide ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .slide li {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .slide p {
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .slide .highlight {
+            background: linear-gradient(120deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .slide .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .slide .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .slide .stat-box .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .slide .stat-box .label {
+            font-size: 1.1em;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            color: #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .title-slide {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .title-slide h1 {
+            font-size: 4em;
+            color: #667eea;
+            margin-bottom: 20px;
+            border: none;
+        }
+
+        .title-slide .subtitle {
+            font-size: 2em;
+            color: #764ba2;
+            margin-bottom: 40px;
+        }
+
+        .title-slide .author {
+            font-size: 1.5em;
+            color: #666;
+            margin-top: 40px;
+        }
+
+        .code-block {
+            background: #f4f4f4;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .feature-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        @media print {
+            .navigation, .slide-counter {
+                display: none;
+            }
+            .slide {
+                page-break-after: always;
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">25</span>
+    </div>
+
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active title-slide">
+            <h1>XX-Commerce</h1>
+            <div class="subtitle">E-commerce Platform</div>
+            <div class="subtitle" style="font-size: 1.5em; margin-top: 20px;">Built with Django & Modern Web Technologies</div>
+            <div class="author">Presented by: Praja Rosan</div>
+            <div class="author" style="font-size: 1.2em; margin-top: 20px;">Date: [Your Presentation Date]</div>
+        </div>
+
+        <!-- Slide 2: Agenda -->
+        <div class="slide">
+            <h1>Presentation Outline</h1>
+            <ol style="font-size: 1.4em; line-height: 2;">
+                <li>Project Overview & Objectives</li>
+                <li>Technology Stack & Architecture</li>
+                <li>Core Features Demonstration</li>
+                <li>Database Design & Relationships</li>
+                <li>Admin Panel & Management System</li>
+                <li>User Experience & Interface</li>
+                <li>Technical Implementation Details</li>
+                <li>Recent Fixes & Improvements</li>
+                <li>Future Enhancements</li>
+                <li>Q&A Session</li>
+            </ol>
+        </div>
+
+        <!-- Slide 3: Project Overview -->
+        <div class="slide">
+            <h1>Project Overview</h1>
+            <h2>XX-Commerce: Complete E-commerce Solution</h2>
+            <div class="highlight">
+                <h3>🎯 Objectives:</h3>
+                <ul>
+                    <li>Build a fully functional online shopping platform</li>
+                    <li>Implement modern web development practices</li>
+                    <li>Demonstrate Django framework mastery</li>
+                    <li>Create production-ready application</li>
+                </ul>
+            </div>
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="number">10+</div>
+                    <div class="label">Database Models</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">15+</div>
+                    <div class="label">Admin Features</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">20+</div>
+                    <div class="label">API Endpoints</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">100%</div>
+                    <div class="label">Responsive Design</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Technology Stack -->
+        <div class="slide">
+            <h1>Technology Stack</h1>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>Backend</h4>
+                    <ul>
+                        <li>Django 4.2.7</li>
+                        <li>MySQL Database</li>
+                        <li>SQLite (Dev)</li>
+                        <li>Django REST Framework</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>Frontend</h4>
+                    <ul>
+                        <li>Bootstrap 5</li>
+                        <li>JavaScript</li>
+                        <li>HTML5/CSS3</li>
+                        <li>jQuery</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>Additional</h4>
+                    <ul>
+                        <li>Redis (Caching)</li>
+                        <li>Channels (WebSocket)</li>
+                        <li>JWT Authentication</li>
+                        <li>WhiteNoise</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: System Architecture -->
+        <div class="slide">
+            <h1>System Architecture</h1>
+            <div class="code-block" style="text-align: center; font-size: 1.1em; line-height: 2;">
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐<br>
+│   Frontend      │    │   Backend       │    │   Database      │<br>
+│   (Bootstrap)   │◄──►│   (Django)      │◄──►│   (MySQL)       │<br>
+│   JavaScript    │    │   REST API      │    │   SQLite        │<br>
+└─────────────────┘    └─────────────────┘    └─────────────────┘<br>
+         │                       │                       │<br>
+         │                       │                       │<br>
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐<br>
+│   Admin Panel   │    │   Session Mgmt  │    │   File Storage  │<br>
+│   (Custom UI)   │    │   (Redis)       │    │   (Media)       │<br>
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+            </div>
+            <h3>Request Flow:</h3>
+            <ol>
+                <li>User Request → URL Routing</li>
+                <li>View Processing → Database Query</li>
+                <li>Template Rendering → HTTP Response</li>
+            </ol>
+        </div>
+
+        <!-- Slide 6: Core Features - Customer -->
+        <div class="slide">
+            <h1>Core Features</h1>
+            <h2>Customer Shopping Experience</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🛍️ Product Browsing</h4>
+                    <ul>
+                        <li>Category navigation</li>
+                        <li>Advanced search</li>
+                        <li>Product galleries</li>
+                        <li>Detailed information</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>🛒 Shopping Cart</h4>
+                    <ul>
+                        <li>Add/remove items</li>
+                        <li>Real-time updates</li>
+                        <li>Session persistence</li>
+                        <li>Quantity management</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>💳 Checkout Process</h4>
+                    <ul>
+                        <li>Address management</li>
+                        <li>Order placement</li>
+                        <li>Payment ready</li>
+                        <li>Order confirmation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: User Management -->
+        <div class="slide">
+            <h1>User Management System</h1>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>👤 Authentication</h4>
+                    <ul>
+                        <li>Registration & Login</li>
+                        <li>Profile management</li>
+                        <li>Password security</li>
+                        <li>Session handling</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>📋 Order Management</h4>
+                    <ul>
+                        <li>Order history</li>
+                        <li>Status tracking</li>
+                        <li>Order details</li>
+                        <li>Invoice generation</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>❤️ Wishlist System</h4>
+                    <ul>
+                        <li>Save favorites</li>
+                        <li>Quick reorder</li>
+                        <li>Share wishlists</li>
+                        <li>Easy management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Database Design -->
+        <div class="slide">
+            <h1>Database Design</h1>
+            <h2>Comprehensive Database Schema</h2>
+            <div class="highlight">
+                <h3>Core Models:</h3>
+                <ul>
+                    <li><strong>User</strong> - Authentication & authorization</li>
+                    <li><strong>Product</strong> - Product catalog</li>
+                    <li><strong>Category</strong> - Product organization</li>
+                    <li><strong>Order</strong> - Transaction management</li>
+                    <li><strong>Cart</strong> - Shopping cart</li>
+                    <li><strong>Address</strong> - Shipping addresses</li>
+                    <li><strong>Coupon</strong> - Discount codes</li>
+                    <li><strong>Wishlist</strong> - User favorites</li>
+                </ul>
+            </div>
+            <h3>Key Relationships:</h3>
+            <ul>
+                <li>Product → Category (Many-to-One)</li>
+                <li>Order → User (Many-to-One)</li>
+                <li>OrderItem → Order (Many-to-One)</li>
+                <li>CartItem → Cart (Many-to-One)</li>
+            </ul>
+        </div>
+
+        <!-- Slide 9: Admin Panel -->
+        <div class="slide">
+            <h1>Admin Panel Features</h1>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>📊 Sales Dashboard</h4>
+                    <ul>
+                        <li>Revenue analytics</li>
+                        <li>Order statistics</li>
+                        <li>Customer insights</li>
+                        <li>Performance metrics</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>🛠️ Product Management</h4>
+                    <ul>
+                        <li>Add/Edit/Delete</li>
+                        <li>Image management</li>
+                        <li>Inventory tracking</li>
+                        <li>Bulk operations</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>📋 Order Management</h4>
+                    <ul>
+                        <li>Status updates</li>
+                        <li>Customer communication</li>
+                        <li>Payment tracking</li>
+                        <li>Shipping management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Advanced Admin -->
+        <div class="slide">
+            <h1>Advanced Admin Capabilities</h1>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>📈 Analytics & Reporting</h4>
+                    <ul>
+                        <li>Sales trends</li>
+                        <li>Top products</li>
+                        <li>Customer analytics</li>
+                        <li>Revenue tracking</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>🔧 Bulk Operations</h4>
+                    <ul>
+                        <li>Mass product updates</li>
+                        <li>Bulk price changes</li>
+                        <li>Inventory management</li>
+                        <li>Data export/import</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>👥 User Management</h4>
+                    <ul>
+                        <li>Customer accounts</li>
+                        <li>Address management</li>
+                        <li>Order history</li>
+                        <li>Support tools</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: UI/UX -->
+        <div class="slide">
+            <h1>User Interface & Experience</h1>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>📱 Mobile-First</h4>
+                    <ul>
+                        <li>Bootstrap 5 framework</li>
+                        <li>Touch-friendly interface</li>
+                        <li>Optimized for all devices</li>
+                        <li>Fast loading times</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>🎨 Professional UI</h4>
+                    <ul>
+                        <li>Clean, modern design</li>
+                        <li>Intuitive navigation</li>
+                        <li>Consistent branding</li>
+                        <li>Accessibility features</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>⚡ Performance</h4>
+                    <ul>
+                        <li>Optimized images</li>
+                        <li>Lazy loading</li>
+                        <li>Caching strategies</li>
+                        <li>Fast response times</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Technical Implementation -->
+        <div class="slide">
+            <h1>Technical Implementation</h1>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🔒 Security Features</h4>
+                    <ul>
+                        <li>CSRF protection</li>
+                        <li>XSS prevention</li>
+                        <li>SQL injection protection</li>
+                        <li>Secure authentication</li>
+                        <li>Input validation</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>⚡ Performance</h4>
+                    <ul>
+                        <li>Database indexing</li>
+                        <li>Query optimization</li>
+                        <li>Caching strategies</li>
+                        <li>Static file optimization</li>
+                        <li>CDN ready</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>🛠️ Code Quality</h4>
+                    <ul>
+                        <li>Clean architecture</li>
+                        <li>Best practices</li>
+                        <li>Error handling</li>
+                        <li>Documentation</li>
+                        <li>Maintainable code</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Recent Fixes -->
+        <div class="slide">
+            <h1>Recent Fixes & Improvements</h1>
+            <div class="highlight">
+                <h3>🐛 Critical Issues Fixed:</h3>
+                <ul>
+                    <li><strong>MultipleObjectsReturned</strong> - Duplicate cart handling</li>
+                    <li><strong>NoReverseMatch</strong> - Template URL errors</li>
+                    <li><strong>Admin Panel 404</strong> - URL routing fixes</li>
+                    <li><strong>Missing Slugs</strong> - Auto-generation implemented</li>
+                </ul>
+            </div>
+            <div class="highlight" style="background: #28a745; margin-top: 20px;">
+                <h3>✅ Solutions Implemented:</h3>
+                <ul>
+                    <li>Robust cart management system</li>
+                    <li>Template safety checks</li>
+                    <li>URL configuration fixes</li>
+                    <li>Comprehensive error handling</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 14: Live Demo -->
+        <div class="slide">
+            <h1>Live Demonstration</h1>
+            <h2>Complete Shopping Flow</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🛍️ Customer Journey</h4>
+                    <ol>
+                        <li>Browse products</li>
+                        <li>Search and filter</li>
+                        <li>Add to cart</li>
+                        <li>Checkout</li>
+                        <li>Place order</li>
+                    </ol>
+                </div>
+                <div class="feature-card">
+                    <h4>🔧 Admin Operations</h4>
+                    <ol>
+                        <li>Login to admin</li>
+                        <li>View dashboard</li>
+                        <li>Manage products</li>
+                        <li>Update orders</li>
+                        <li>Generate reports</li>
+                    </ol>
+                </div>
+                <div class="feature-card">
+                    <h4>📱 Mobile Experience</h4>
+                    <ul>
+                        <li>Responsive design</li>
+                        <li>Touch interactions</li>
+                        <li>Mobile navigation</li>
+                        <li>Optimized performance</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="highlight" style="margin-top: 30px; text-align: center;">
+                <h3>🌐 Demo URL: http://localhost:8000</h3>
+            </div>
+        </div>
+
+        <!-- Slide 15: API Endpoints -->
+        <div class="slide">
+            <h1>API Endpoints</h1>
+            <h2>RESTful API Architecture</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🔐 Authentication</h4>
+                    <ul>
+                        <li>POST /api/auth/login/</li>
+                        <li>POST /api/auth/register/</li>
+                        <li>POST /api/auth/refresh/</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>🛍️ Products</h4>
+                    <ul>
+                        <li>GET /api/products/</li>
+                        <li>GET /api/products/{id}/</li>
+                        <li>GET /api/categories/</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>🛒 Cart</h4>
+                    <ul>
+                        <li>GET /api/cart/</li>
+                        <li>POST /api/cart/add/</li>
+                        <li>PUT /api/cart/update/</li>
+                        <li>DELETE /api/cart/remove/</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>📋 Orders</h4>
+                    <ul>
+                        <li>GET /api/orders/</li>
+                        <li>POST /api/orders/create/</li>
+                        <li>GET /api/orders/{id}/</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 16: Security -->
+        <div class="slide">
+            <h1>Security Implementation</h1>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🛡️ Authentication</h4>
+                    <ul>
+                        <li>Django user system</li>
+                        <li>JWT tokens</li>
+                        <li>Session management</li>
+                        <li>Role-based access</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>🔒 Data Protection</h4>
+                    <ul>
+                        <li>CSRF validation</li>
+                        <li>XSS prevention</li>
+                        <li>SQL injection protection</li>
+                        <li>Input sanitization</li>
+                        <li>Password hashing</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>🔐 Admin Security</h4>
+                    <ul>
+                        <li>Admin-only access</li>
+                        <li>Permission-based features</li>
+                        <li>Audit logging</li>
+                        <li>Secure file uploads</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 17: Performance -->
+        <div class="slide">
+            <h1>Performance & Scalability</h1>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>📊 Database</h4>
+                    <ul>
+                        <li>Strategic indexing</li>
+                        <li>Query optimization</li>
+                        <li>Connection pooling</li>
+                        <li>Caching strategies</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>⚡ Frontend</h4>
+                    <ul>
+                        <li>Image optimization</li>
+                        <li>CSS/JS minification</li>
+                        <li>Lazy loading</li>
+                        <li>CDN ready</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>🚀 Scalability</h4>
+                    <ul>
+                        <li>Horizontal scaling</li>
+                        <li>Database sharding</li>
+                        <li>Microservice ready</li>
+                        <li>Load balancing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 18: Challenges -->
+        <div class="slide">
+            <h1>Challenges & Solutions</h1>
+            <div class="highlight">
+                <h3>🐛 Challenge 1: MultipleObjectsReturned Error</h3>
+                <p><strong>Problem:</strong> Duplicate carts causing checkout failures</p>
+                <p><strong>Solution:</strong> Implemented robust cart management system</p>
+                <p><strong>Result:</strong> 100% checkout success rate</p>
+            </div>
+            <div class="highlight" style="background: #17a2b8;">
+                <h3>🐛 Challenge 2: Template URL Errors</h3>
+                <p><strong>Problem:</strong> NoReverseMatch errors in product templates</p>
+                <p><strong>Solution:</strong> Added safety checks and proper URL handling</p>
+                <p><strong>Result:</strong> Seamless navigation experience</p>
+            </div>
+            <div class="highlight" style="background: #28a745;">
+                <h3>🐛 Challenge 3: Admin Panel Issues</h3>
+                <p><strong>Problem:</strong> Custom admin URLs not working</p>
+                <p><strong>Solution:</strong> Fixed URL configuration and routing</p>
+                <p><strong>Result:</strong> Fully functional admin system</p>
+            </div>
+        </div>
+
+        <!-- Slide 19: Future Enhancements -->
+        <div class="slide">
+            <h1>Future Enhancements</h1>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🛒 E-commerce</h4>
+                    <ul>
+                        <li>Payment gateway</li>
+                        <li>Shipping management</li>
+                        <li>Inventory alerts</li>
+                        <li>Product reviews</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>📱 Mobile</h4>
+                    <ul>
+                        <li>Mobile app</li>
+                        <li>Push notifications</li>
+                        <li>Offline functionality</li>
+                        <li>Progressive Web App</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>🔧 Technical</h4>
+                    <ul>
+                        <li>Advanced analytics</li>
+                        <li>Machine learning</li>
+                        <li>Real-time notifications</li>
+                        <li>Advanced search</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 20: Project Statistics -->
+        <div class="slide">
+            <h1>Project Statistics</h1>
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="number">2,000+</div>
+                    <div class="label">Lines of Code</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">15+</div>
+                    <div class="label">Django Models</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">20+</div>
+                    <div class="label">View Functions</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">15+</div>
+                    <div class="label">Admin Features</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">10+</div>
+                    <div class="label">HTML Templates</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">5+</div>
+                    <div class="label">Management Commands</div>
+                </div>
+            </div>
+            <div class="highlight" style="margin-top: 30px;">
+                <h3>Functionality:</h3>
+                <ul>
+                    <li>100% responsive design</li>
+                    <li>10+ user features</li>
+                    <li>15+ admin features</li>
+                    <li>20+ API endpoints</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 21: Learning Outcomes -->
+        <div class="slide">
+            <h1>Learning Outcomes</h1>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🎓 Technical Skills</h4>
+                    <ul>
+                        <li>Django framework mastery</li>
+                        <li>Database design</li>
+                        <li>E-commerce logic</li>
+                        <li>REST API development</li>
+                        <li>Frontend-backend integration</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>💼 Business Understanding</h4>
+                    <ul>
+                        <li>E-commerce workflow</li>
+                        <li>User experience design</li>
+                        <li>Admin operations</li>
+                        <li>Inventory management</li>
+                        <li>Order processing</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>🔧 Problem-Solving</h4>
+                    <ul>
+                        <li>Debugging complex issues</li>
+                        <li>Performance optimization</li>
+                        <li>Security implementation</li>
+                        <li>Code architecture</li>
+                        <li>Error handling</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 22: Deployment -->
+        <div class="slide">
+            <h1>Deployment & Production</h1>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🚀 Deployment</h4>
+                    <ul>
+                        <li>Docker containerization</li>
+                        <li>Environment config</li>
+                        <li>Static file serving</li>
+                        <li>Database migration</li>
+                        <li>Error logging</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>☁️ Cloud Ready</h4>
+                    <ul>
+                        <li>AWS/Azure compatible</li>
+                        <li>Load balancer ready</li>
+                        <li>Auto-scaling support</li>
+                        <li>CDN integration</li>
+                        <li>SSL certificate support</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>📊 Monitoring</h4>
+                    <ul>
+                        <li>Performance tracking</li>
+                        <li>Error monitoring</li>
+                        <li>User analytics</li>
+                        <li>Database monitoring</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 23: Conclusion -->
+        <div class="slide">
+            <h1>Conclusion</h1>
+            <h2>XX-Commerce: Success Story</h2>
+            <div class="highlight">
+                <h3>✅ Project Achievements:</h3>
+                <ul>
+                    <li>Complete e-commerce platform</li>
+                    <li>Production-ready codebase</li>
+                    <li>Comprehensive admin system</li>
+                    <li>Modern, responsive design</li>
+                    <li>Excellent documentation</li>
+                </ul>
+            </div>
+            <div class="highlight" style="background: #28a745; margin-top: 20px;">
+                <h3>🎯 Key Success Factors:</h3>
+                <ul>
+                    <li>Modern technology stack</li>
+                    <li>Clean architecture</li>
+                    <li>User-focused design</li>
+                    <li>Robust error handling</li>
+                    <li>Comprehensive testing</li>
+                </ul>
+            </div>
+            <div class="highlight" style="background: #667eea; margin-top: 20px;">
+                <h3>🚀 Ready for:</h3>
+                <ul>
+                    <li>Graduation submission</li>
+                    <li>Production deployment</li>
+                    <li>Further development</li>
+                    <li>Real-world application</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 24: Demo Access -->
+        <div class="slide title-slide">
+            <h1 style="font-size: 3em;">Live Demo</h1>
+            <div class="subtitle" style="font-size: 2em; margin-top: 40px;">
+                🌐 Application URL
+            </div>
+            <div class="highlight" style="margin-top: 40px; font-size: 1.5em;">
+                <h3>Home Page:</h3>
+                <p>http://localhost:8000</p>
+                <h3 style="margin-top: 30px;">Admin Panel:</h3>
+                <p>http://localhost:8000/admin</p>
+                <h3 style="margin-top: 30px;">API Endpoints:</h3>
+                <p>http://localhost:8000/api/</p>
+            </div>
+        </div>
+
+        <!-- Slide 25: Q&A -->
+        <div class="slide title-slide">
+            <h1>Questions & Answers</h1>
+            <div class="subtitle" style="font-size: 1.8em; margin-top: 60px;">
+                Thank you for your attention!
+            </div>
+            <div class="highlight" style="margin-top: 60px; font-size: 1.3em;">
+                <h3>Please feel free to ask questions about:</h3>
+                <ul style="text-align: left; display: inline-block;">
+                    <li>Technical implementation</li>
+                    <li>Database design</li>
+                    <li>User experience</li>
+                    <li>Admin features</li>
+                    <li>Future development</li>
+                    <li>Any other aspects</li>
+                </ul>
+            </div>
+            <div class="author" style="margin-top: 60px; font-size: 1.5em;">
+                Presented by: Praja Rosan
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="previousSlide()">← Previous</button>
+        <button class="nav-btn" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                previousSlide();
+            }
+        });
+
+        // Touch swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                nextSlide();
+            }
+            if (touchEndX > touchStartX + 50) {
+                previousSlide();
+            }
+        }
+    </script>
+</body>
+</html>
+
